@@ -44,16 +44,9 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyvxiUvmp9-L_q3htuB-En
   f.querySelectorAll("[data-v='iin']").forEach(i => i.addEventListener('input', () => { i.value = digits(i.value).slice(0, 12); }));
   f.querySelectorAll("[data-v='phone']").forEach(i => i.addEventListener('blur', () => { const p = normPhone(i.value); if (p) i.value = fmtPhone(p); }));
 
-  // Второй ученик
-  const s2 = document.getElementById('stu2'), add = document.getElementById('add2wrap');
-  function setS2(on) {
-    s2.hidden = !on; s2.disabled = !on; add.hidden = on;
-    document.getElementById('bnm').textContent = on ? 6 : 5;
-    document.getElementById('bnc').textContent = on ? 7 : 6;
-    if (on) s2.querySelector('input').focus();
-  }
-  document.getElementById('add2').onclick = () => setS2(true);
-  document.getElementById('rm2').onclick = () => { s2.querySelectorAll('input,select').forEach(e => { e.value = ''; clr(e); }); setS2(false); };
+  // Второй ученик по желанию
+  const s2 = document.getElementById('stu2'), h2 = document.getElementById('has2');
+  h2.addEventListener('change', () => { s2.disabled = !h2.checked; s2.hidden = !h2.checked; if (h2.checked) s2.querySelector('input').focus(); });
 
   function box(el) { return el.closest('.fld') || el.closest('.cons'); }
   function setErr(el, msg) { const b = box(el); if (!b) return; b.classList.add('bad'); const e = b.querySelector('.err'); if (e) e.textContent = msg; el.setAttribute && el.setAttribute('aria-invalid', 'true'); }
