@@ -539,3 +539,7 @@ html body main .pnote{margin:24px 0 12px;font-size:15px;color:#4a4a6a}
 html body main .grid.how5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}@media(max-width:1000px){html body main .grid.how5{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){html body main .grid.how5{grid-template-columns:1fr}}
 
 footer .ft-ig+.ft-ig{margin-top:10px}
+
+html body main .upl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;cursor:pointer}html body main .upl input{position:absolute;width:1px;height:1px;opacity:0}html body main .upl-b{display:inline-block;padding:10px 16px;border-radius:999px;background:#eef0ff;color:#1d1dd6;font-weight:600;font-size:15px}html body main .upl:focus-within .upl-b{outline:2px solid #1d1dd6}html body main .upl-n{font-size:14px;color:#4a4a6a;word-break:break-all}
+
+html body main .upl-n{display:flex;flex-wrap:wrap;gap:6px}html body main .upl-f{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 10px;border-radius:999px;background:#f2f2f7;font-size:14px}html body main .upl-f button{border:0;background:none;font-size:16px;line-height:1;cursor:pointer;color:#4a4a6a;padding:0 4px;min-height:24px}

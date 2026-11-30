@@ -1,5 +1,5 @@
 // Адрес веб-приложения Google Apps Script (см. backend/README.md). Пока пусто, заявки не отправляются.
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyvxiUvmp9-L_q3htuB-EnyzA8IxYPxduRHPBkkuwm1s7Sa9GbkSRrfK9YH8FNIhvfD/exec';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxp5hUCVFQRWPVYNT8umTMsKBiUF0Vashu6sEXOjZaxiFhwH8CTWUGzMrorUipT-20J/exec';
 
 (function () {
   const f = document.getElementById('reg');
@@ -100,6 +100,13 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyvxiUvmp9-L_q3htuB-En
     f.querySelectorAll("[data-v='phone']").forEach(i => { if (data[i.name]) data[i.name] = fmtPhone(normPhone(data[i.name])); });
     data.has2 = s2.disabled ? 'нет' : 'да';
     data.lang = lang();
+    const fin = document.getElementById('f_files');
+    if (fin && picked.length) {
+      const fs = picked.slice();
+      const tot = fs.reduce((x, y) => x + y.size, 0);
+      if (fs.length > 5 || tot > 20 * 1024 * 1024) { showTop(lang() === 'kk' ? '5 файлға дейін, барлығы 20 МБ-тан аспауы керек.' : 'До 5 файлов, всего не больше 20 МБ.'); fin.scrollIntoView({ block: 'center' }); return; }
+      data.files = await Promise.all(fs.map(fl => new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok({ name: fl.name, type: fl.type || 'application/octet-stream', data: String(rd.result).split(',')[1] }); rd.onerror = no; rd.readAsDataURL(fl); })));
+    }
     const label = sub.innerHTML;
     sub.disabled = true; sub.textContent = t('send');
     try {
@@ -115,6 +122,24 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyvxiUvmp9-L_q3htuB-En
     } finally {
       sub.disabled = false; sub.innerHTML = label;
     }
+  });
+
+  // Файлы копятся при каждом выборе, как в Google Форме; любой можно убрать крестиком
+  const fin0 = document.getElementById('f_files'), fn0 = document.getElementById('f_files_n');
+  const picked = [];
+  const drawFiles = () => {
+    if (!picked.length) { fn0.innerHTML = "<span class='k'>Файл таңдалмаған</span><span class='r'>Файл не выбран</span>"; return; }
+    fn0.innerHTML = '';
+    picked.forEach((x, n) => {
+      const c = document.createElement('span'); c.className = 'upl-f'; c.textContent = x.name + ' ';
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'remove ' + x.name);
+      b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); picked.splice(n, 1); drawFiles(); });
+      c.appendChild(b); fn0.appendChild(c);
+    });
+  };
+  if (fin0) fin0.addEventListener('change', () => {
+    [...fin0.files].forEach(x => { if (!picked.some(p => p.name === x.name && p.size === x.size)) picked.push(x); });
+    fin0.value = ''; drawFiles();
   });
 
   // Предупреждение при уходе со страницы с несохранённой формой
