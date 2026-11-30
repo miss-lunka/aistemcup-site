@@ -104,7 +104,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxp5hUCVFQRWPVYNT8umTM
     if (fin && picked.length) {
       const fs = picked.slice();
       const tot = fs.reduce((x, y) => x + y.size, 0);
-      if (fs.length > 5 || tot > 20 * 1024 * 1024) { showTop(lang() === 'kk' ? '5 файлға дейін, барлығы 20 МБ-тан аспауы керек.' : 'До 5 файлов, всего не больше 20 МБ.'); fin.scrollIntoView({ block: 'center' }); return; }
+      if (fs.length > 10 || tot > 30 * 1024 * 1024) { showTop(lang() === 'kk' ? '10 файлға дейін, барлығы 30 МБ-тан аспауы керек.' : 'До 10 файлов, всего не больше 30 МБ.'); fin.scrollIntoView({ block: 'center' }); return; }
       data.files = await Promise.all(fs.map(fl => new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok({ name: fl.name, type: fl.type || 'application/octet-stream', data: String(rd.result).split(',')[1] }); rd.onerror = no; rd.readAsDataURL(fl); })));
     }
     const label = sub.innerHTML;
